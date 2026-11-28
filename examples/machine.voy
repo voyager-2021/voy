@@ -1,0 +1,19 @@
+interface Producer:
+    fn output(seconds: int) -> fract
+
+class Machine(Producer):
+    _rate: fract
+
+    fn $init(rate: fract):
+        self._rate = rate
+
+    fn output(seconds: int) -> fract:
+        return self._rate * seconds
+
+fn _main():
+    const m = Machine(5 / 2)
+    for i in range(0, 3):
+#if DEBUG
+        print(f"tick {i}")
+#endif
+        print(f"made {m.output(i)}")

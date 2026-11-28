@@ -1,0 +1,69 @@
+import math
+from files import read, write
+
+const LIMIT: int = 10
+
+@extern("c", "m")
+fn cbrt(x: float) -> float
+
+interface Named:
+    fn name() -> str
+
+enum State:
+    Idle
+    Running
+
+struct Vec2:
+    x: int
+    y: int
+
+    fn $add(other: Vec2) -> Vec2:
+        return Vec2(self.x + other.x, self.y + other.y)
+
+class SaveError(Error):
+    pass
+
+class Base:
+    __id: int
+
+    fn $init(id: int = 0):
+        self.__id = id
+
+class Machine(Base, Named):
+    _state: State
+
+    fn $init():
+        super.$init(id=1)
+        self._state = State.Idle
+
+    fn name() -> str:
+        return "machine"
+
+fn apply(f: fn(int) -> int, x: int) -> int:
+    return f(x)
+
+fn _main(args: list[str]):
+    let seen: map[str, int] = {"a": 1,
+        "b": 2}
+    let maybe: Machine? = nil
+    let anything: dyn = [1, 2.5, nil]
+    let total = -2 ** 2
+    for i in range(0, LIMIT):
+        if i % 2 == 0 and not false:
+            continue
+        elif i > 5:
+            break
+        total += apply(fn(x: int) -> int: x * 2, i)
+    while total > 0:
+        total -= div(total, 2) + 1
+    match State.Idle:
+        case State.Idle:
+            print(f"idle {{{total}}} {seen}")
+        case _:
+            pass
+    try:
+        raise SaveError("bad chunk")
+    except SaveError as e:
+        print(e)
+    finally:
+        print("done")
