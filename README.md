@@ -1,6 +1,6 @@
 # Voy
 
-A compiled and interpreted language. The design is in [SPEC.md](SPEC.md).
+A compiled and interpreted language. The language is described in [SPEC.md](SPEC.md) and the implementation plan in [DESIGN.md](DESIGN.md).
 
 So far: preprocessor, lexer and parser. Nothing type checks or runs yet.
 

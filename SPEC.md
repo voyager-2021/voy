@@ -1,7 +1,7 @@
 # Voy language design (v1.2)
 
 ## Basics
-- Files are `.voy`. Compiled (via C) and interpreted. Standalone CLI, written in Python.
+- Files are `.voy`. Compiled (via C and GCC) and interpreted. Standalone CLI, written in Python.
 - Indentation-based syntax. Execution starts at `fn _main()`.
 - Comments are `// to end of line`.
 - Static typing by default. Any variable, parameter, field or return can be `dyn`.
